@@ -40,10 +40,10 @@ python generate.py outputs/check/step-0002 --output outputs/check/panda.mp4
 
 ```bash
 python train.py tiger
-python generate.py outputs/tiger/step-1100 --seed 42 --output outputs/tiger.mp4
+python generate.py outputs/tiger/step-0500 --seed 42 --output outputs/tiger.mp4
 ```
 
-Training writes a PEFT adapter every 30 steps and at the final step. Each
+Training runs for 500 steps by default and saves a PEFT adapter every 30 steps and at the final step. Each
 checkpoint takes about 57 MiB. You can sample any saved step. The final step
 is a convenient starting point and may not give the best motion or quality.
 Use a different `--output` directory for another run.

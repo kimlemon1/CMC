@@ -1,4 +1,4 @@
-steps: 1100
+steps: 500
 learning_rate: 0.00001
 motion_weight: 350
 guidance_scale: 6.0
