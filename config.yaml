@@ -1,0 +1,19 @@
+steps: 1100
+learning_rate: 0.00001
+motion_weight: 350
+save_every: 30
+seed: 42
+
+examples:
+  tiger:
+    video: examples/car-turn_16.gif
+    reference: A car turning on the road.
+    prompt: A majestic tiger prowling through a curved jungle path.
+  panda:
+    video: examples/sample_wolf_16.gif
+    reference: A wolf turning its head towards the camera.
+    prompt: A panda turning its head.
+  car:
+    video: examples/camera_1_24.gif
+    reference: A snowy house, camera rotating around the house from right to left.
+    prompt: A fancy car in the garage, camera turning around the car.
