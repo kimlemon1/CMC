@@ -5,11 +5,19 @@ import torch
 import yaml
 from PIL import Image
 
+from cmc.config import load_config, validate_config
 from cmc.motion import flow, motion_cost
 from cmc.training import cost_multiplier
 
 
 class PipelineTests(unittest.TestCase):
+    def test_motion_settings(self):
+        config = load_config()
+        validate_config(dict(config, guidance_scale=4.5, block_index=0, timestep_weighting=[1] * 10))
+        for key, value in [("block_index", 30), ("guidance_scale", -1), ("timestep_weighting", [1] * 9)]:
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, key):
+                validate_config({**config, key: value})
+
     def test_examples(self):
         root = Path(__file__).resolve().parents[1]
         config = yaml.safe_load((root / "config.yaml").read_text())

@@ -1,6 +1,10 @@
 steps: 1100
 learning_rate: 0.00001
 motion_weight: 350
+guidance_scale: 6.0
+block_index: 15
+# First 10 denoising steps, ordered from high to low noise.
+timestep_weighting: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.8, 0.6, 0.4, 0.2]
 save_every: 30
 seed: 42
 

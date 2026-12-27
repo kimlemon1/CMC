@@ -63,12 +63,15 @@ to 720 × 480. Use a 3:2 source to avoid stretching. Pass the entry name to
 
 The shared configuration controls the step count, learning rate, motion
 weight, checkpoint interval, and training seed.
+n- `guidance_scale` controls classifier-free guidance during training rollouts and generation.
+- `block_index` selects the zero-based transformer block (0–29) for reference and generated motion features.
+- `timestep_weighting` sets one motion cost multiplier per training denoising step, in order from the first to the tenth.
 
 ## Implementation
 
 - [model.py](cmc/model.py) shares the frozen backbone between training and
   generation. Disabling the rank-32 adapter recovers the base model.
-- [motion.py](cmc/motion.py) matches patches from transformer block 15 over
+- [motion.py](cmc/motion.py) matches patches from the configured transformer block over
   a 9 × 9 neighborhood. Hard matches define reference displacements.
   Soft matches allow gradients to flow through the generated features.
 - [training.py](cmc/training.py) uses the first 10 of 50 denoising steps,

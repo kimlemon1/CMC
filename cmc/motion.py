@@ -1,4 +1,4 @@
-"""Local patch correspondences in CogVideoX block 15."""
+"""Local patch correspondences in a CogVideoX transformer block."""
 
 import torch
 import torch.nn.functional as F

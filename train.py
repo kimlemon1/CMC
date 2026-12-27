@@ -2,15 +2,15 @@ import argparse
 from pathlib import Path
 
 import torch
-import yaml
 
+from cmc.config import load_config
 from cmc.model import VideoModel
 from cmc.training import fit
 
 
 def main():
     root = Path(__file__).resolve().parent
-    config = yaml.safe_load((root / "config.yaml").read_text())
+    config = load_config()
     parser = argparse.ArgumentParser(description="Train one CMC motion adapter.")
     parser.add_argument("example", choices=config["examples"])
     parser.add_argument("--steps", type=int, default=config["steps"])
@@ -27,7 +27,7 @@ def main():
     if not video.is_file():
         parser.error(f"Missing reference {video}")
     torch.manual_seed(config["seed"])
-    model = VideoModel(example["prompt"])
+    model = VideoModel(example["prompt"], config)
     target = model.reference(video, example["reference"])
     output.mkdir(parents=True, exist_ok=True)
     (output / "prompt.txt").write_text(example["prompt"] + "\n")

@@ -3,6 +3,7 @@ from pathlib import Path
 
 from diffusers.utils import export_to_video
 
+from cmc.config import load_config
 from cmc.model import VideoModel
 
 
@@ -21,7 +22,7 @@ def main():
     prompt = args.prompt or prompt_file.read_text().strip()
     output = args.output or args.checkpoint / f"seed-{args.seed}.mp4"
     output.parent.mkdir(parents=True, exist_ok=True)
-    frames = VideoModel(prompt, args.checkpoint).generate(args.seed)
+    frames = VideoModel(prompt, load_config(), checkpoint=args.checkpoint).generate(args.seed)
     export_to_video(frames, str(output), fps=8)
     print(f"Saved {output}")
 

@@ -4,8 +4,6 @@ import torch
 
 from .motion import motion_cost
 
-WEIGHTS = (1, 1, 1, 1, 1, 1, 0.8, 0.6, 0.4, 0.2)
-
 
 def cost_multiplier(step):
     for end, weight in [(30, 50), (50, 30), (100, 10), (200, 5)]:
@@ -14,13 +12,13 @@ def cost_multiplier(step):
     return 1
 
 
-def trajectory(model, target, scale, rng):
+def trajectory(model, target, scale, rng, weights):
     """Collect states and local cost gradients without backpropagating across steps."""
     model.net.eval()
     x = model.initial_noise(rng)
     context = torch.cat([model.empty, model.text])
     states, gradients = [], []
-    for t, weight in zip(model.schedule.times, WEIGHTS):
+    for t, weight in zip(model.schedule.times, weights):
         states.append(x)
         x = x.detach().requires_grad_()
         velocity, current = model.predict_with_flow(torch.cat([x, x]), t, context, hard=False)
@@ -82,7 +80,7 @@ def fit(model, target, config, output):
     for step in range(config["steps"]):
         optimizer.zero_grad(set_to_none=True)
         scale = config["motion_weight"] * cost_multiplier(step)
-        states, gradients = trajectory(model, target, scale, rng)
+        states, gradients = trajectory(model, target, scale, rng, config["timestep_weighting"])
         loss, threshold = matching_loss(model, states, gradients, threshold)
         if not torch.isfinite(loss):
             raise FloatingPointError(f"Non-finite loss at step {step + 1}")

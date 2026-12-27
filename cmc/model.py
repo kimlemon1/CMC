@@ -17,7 +17,9 @@ FRAMES = 16
 
 
 class VideoModel:
-    def __init__(self, prompt, checkpoint=None):
+    def __init__(self, prompt, config, checkpoint=None):
+        self.guidance_scale = config["guidance_scale"]
+        self.block_index = config["block_index"]
         if not torch.cuda.is_available() or not torch.cuda.is_bf16_supported():
             raise RuntimeError("CMC requires a CUDA device with BF16 support.")
         model = os.getenv("CMC_MODEL", "THUDM/CogVideoX-2b")
@@ -48,7 +50,7 @@ class VideoModel:
 
     def predict_with_flow(self, x, t, text, *, hard):
         outputs = []
-        block = self.net.get_base_model().transformer_blocks[15]
+        block = self.net.get_base_model().transformer_blocks[self.block_index]
         # The last batch entry is the conditional branch of classifier-free guidance.
         handle = block.register_forward_hook(lambda _, args, out: outputs.append(out[0][-1]))
         try:
@@ -85,7 +87,7 @@ class VideoModel:
     @torch.no_grad()
     def advance(self, x, t, prediction, generator):
         empty, text = prediction.float().chunk(2)
-        guided = empty + 6 * (text - empty)
+        guided = empty + self.guidance_scale * (text - empty)
         mean, sigma = self.schedule.transition(x, guided.to(DTYPE), t)
         noise = torch.randn(x.shape, device=x.device, dtype=DTYPE, generator=generator)
         return (mean + sigma * noise).to(DTYPE)
