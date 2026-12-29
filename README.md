@@ -1,4 +1,4 @@
-<p align="center"> <h2 align="center">Diverse Motion Customization via Control-based Dynamic Optimization</h2> </p> <p align="center"> <p align="center"> <a href="https://youngyoon911.github.io/">Youngyoon Choi</a><sup>1*</sup> · Kihyun Kim<sup>1,2*</sup> · <a href="https://swswss.github.io/">Jeongwoo Shin</a><sup>1†</sup> · <a href="http://www.joonseok.net/home.html">Joonseok Lee</a><sup>1,3†</sup><br> <sup>1</sup>Seoul National University <sup>2</sup>AIM Intelligence <sup>3</sup>Hanwha Aerospace<br> <sup>*</sup>Equal contribution · <sup>†</sup>Corresponding author </p> <h3 align="center"><a href="https://arxiv.org/abs/2610.07911">Paper</a> | <a href="TODO">Website</a></h3> </p>
+<p align="center"> <h2 align="center">Diverse Motion Customization via Control-based Dynamic Optimization</h2> </p> <p align="center"> <p align="center"> <a href="https://youngyoon911.github.io/">Youngyoon Choi</a><sup>1*</sup> · Kihyun Kim<sup>1,2*</sup> · <a href="https://swswss.github.io/">Jeongwoo Shin</a><sup>1†</sup> · <a href="http://www.joonseok.net/home.html">Joonseok Lee</a><sup>1,3†</sup><br> <sup>1</sup>Seoul National University <sup>2</sup>AIM Intelligence <sup>3</sup>Hanwha Aerospace<br> <sup>*</sup>Equal contribution · <sup>†</sup>Corresponding author </p> <h3 align="center"><a href="https://arxiv.org/abs/2610.07911">Paper</a> | <a href="https://control-based-mc.github.io/">Website</a></h3> </p>
 
  
 ## 💡 TL;DR
@@ -187,7 +187,7 @@ This project builds upon the following works:
 If you find this work useful, please consider citing:
  
 ```bibtex
-@article{choi2026cmc,
+@article{cmc2026,
   title     = {Diverse Motion Customization via Control-based Dynamic Optimization},
   author    = {Choi, Youngyoon and Kim, Kihyun and Shin, Jeongwoo and Lee, Joonseok},
   booktitle = {arXiv preprint arXiv:2610.07911},
