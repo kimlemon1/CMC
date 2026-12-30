@@ -179,7 +179,7 @@ python -m unittest discover -s tests
 This project builds upon the following works:
  
 - [**CogVideoX**](https://github.com/THUDM/CogVideo): base video diffusion model
-- [**Adjoint Matching**]([https://arxiv.org/abs/2409.08861](https://github.com/microsoft/soc-fine-tuning-sd?tab=coc-ov-file)): fine-tuning of flow and diffusion models with stochastic optimal control
+- [**Adjoint Matching**](https://github.com/microsoft/soc-fine-tuning-sd?tab=coc-ov-file): fine-tuning of flow and diffusion models with stochastic optimal control
 - [**Diffusers**](https://github.com/huggingface/diffusers) and [**PEFT**](https://github.com/huggingface/peft): model loading and LoRA adapters
  
 ## 📄 Citation
